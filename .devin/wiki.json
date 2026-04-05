@@ -1,0 +1,302 @@
+{
+  "repo_notes": [
+    {
+      "content": ""
+    }
+  ],
+  "pages": [
+    {
+      "title": "Codex Overview",
+      "purpose": "High-level introduction to the Codex project: what it is, its major components (Rust CLI, TypeScript CLI, SDKs, App Server), and how they relate. Links to child pages for each major area.",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Getting Started & Installation",
+      "purpose": "How to install Codex (npm, Homebrew, binary), authenticate, and run your first session. Covers both the Rust CLI and the TypeScript CLI entry points.",
+      "parent": "Codex Overview",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Repository Structure & Workspace Layout",
+      "purpose": "Tour of the monorepo: the Cargo workspace under codex-rs/, the TypeScript codex-cli/, the SDK packages, docs/, scripts/, and how they fit together. Explains crate naming conventions and key directories.",
+      "parent": "Codex Overview",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Core Architecture",
+      "purpose": "Overview of the Codex core engine: the Submission-Event loop, CodexThread lifecycle, session management, and how the backend orchestrates agent turns. Links to child pages for each major subsystem.",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Codex Engine & Session Lifecycle",
+      "purpose": "Deep dive into codex-core: the Codex struct, CodexThread, Session, SessionTask trait, Turn/Sub-id concepts, task spawning/cancellation, and the rollout persistence system.",
+      "parent": "Core Architecture",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Agent System & Multi-Agent Collaboration",
+      "purpose": "How agents are defined (roles, built-in agents), the MultiAgentV2 system for spawning sub-agents, inter-agent messaging (mailbox, send_message, followup_task, wait_agent), and the AgentPath hierarchy.",
+      "parent": "Core Architecture",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Context Management & Conversation History",
+      "purpose": "How conversation history is maintained, compacted, and truncated. Covers ContextManager, compact/compact_remote, context window management, rollout reconstruction, and the ghost snapshot undo system.",
+      "parent": "Core Architecture",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Memory System",
+      "purpose": "The two-phase memory pipeline: Phase 1 (startup extraction from rollouts), Phase 2 (consolidation via a sub-agent), memory storage, prompts, and how memories are injected into new sessions.",
+      "parent": "Core Architecture",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Tool System",
+      "purpose": "Overview of how tools are registered, dispatched, and executed. Links to child pages covering the tool registry, execution handlers, sandboxing, and specialized tools.",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Tool Registry & Dispatch",
+      "purpose": "ToolRegistryBuilder, ToolSpec, ToolHandler trait, build_specs_with_discoverable_tools, parallel tool execution, MCP tool integration, and the tool routing/orchestration pipeline.",
+      "parent": "Tool System",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Unified Exec & Shell Execution",
+      "purpose": "The UnifiedExecHandler, PTY-based process management, ProcessStore, HeadTailBuffer, write_stdin, yield_time, shell/shell_command tools, apply_patch tool, and the exec approval/sandboxing flow.",
+      "parent": "Tool System",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Skills System",
+      "purpose": "How skills (reusable agent capabilities) are defined, loaded, injected into prompts, and invoked. Covers SkillsManager, SkillPolicy, skill mentions (@), skill approval, and built-in skills.",
+      "parent": "Tool System",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Exec Policy & Command Safety",
+      "purpose": "The execpolicy crate: Policy, Rule, Decision types, safe/dangerous command detection, the ExecPolicyCheck command, approval flows, and how policies are enforced at runtime.",
+      "parent": "Tool System",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Code Mode & JS REPL",
+      "purpose": "The code_mode tool (Node.js-based code execution bridge), the JS REPL kernel, code_mode runner, and how structured code execution differs from shell execution.",
+      "parent": "Tool System",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Configuration System",
+      "purpose": "Overview of how Codex is configured: layered config.toml, profiles, project requirements, and runtime overrides. Links to child pages for config loading, editing, and model/provider settings.",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Configuration Loading & Layering",
+      "purpose": "ConfigBuilder, ConfigLayerStack, config.toml hierarchy (MDM → system → user → project → session flags), ConfigProfile, ProjectConfig, cloud requirements, and macOS MDM integration.",
+      "parent": "Configuration System",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Configuration Editing & Persistence",
+      "purpose": "ConfigEdit enum, apply_blocking/apply, ConfigEditsBuilder, TOML-preserving edits via toml_edit, ConfigDocument, and how config changes are written atomically without losing user comments.",
+      "parent": "Configuration System",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Model Providers & Model Management",
+      "purpose": "ModelProviderInfo, OSS providers (Ollama, LM Studio), model families, ModelsManager, model presets, collaboration mode presets, model switching mid-session, and the models.json catalog.",
+      "parent": "Configuration System",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Sandboxing & Security",
+      "purpose": "Overview of Codex's multi-layer security model: sandbox modes, platform-specific enforcement, network proxy, and approval policies. Links to child pages for each platform and the network proxy.",
+      "page_notes": [
+        {
+          "content": "."
+        }
+      ]
+    },
+    {
+      "title": "Linux Sandboxing: Landlock & Bubblewrap",
+      "purpose": "How Codex enforces filesystem and network isolation on Linux using Landlock (kernel LSM) and Bubblewrap (bwrap). Covers SandboxManager, SandboxType, SandboxTransformRequest, and the linux-sandbox crate.",
+      "parent": "Sandboxing & Security",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "macOS Sandboxing: Seatbelt",
+      "purpose": "How Codex uses macOS Seatbelt (sandbox-exec) for process isolation. Covers seatbelt base policy, seatbelt_permissions, the .sbpl policy files, and unix escalation for privilege elevation.",
+      "parent": "Sandboxing & Security",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Windows Sandbox",
+      "purpose": "The windows-sandbox-rs crate: SetupOrchestrator, elevated sandbox setup, ACL management, firewall rules, sandbox users, and the codex-windows-sandbox-setup.exe helper binary.",
+      "parent": "Sandboxing & Security",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Network Proxy",
+      "purpose": "The codex-network-proxy crate: HTTP proxy, SOCKS5 proxy, network policy enforcement (allow/deny/limited mode), MITM for HTTPS inspection, and configuration via config.toml.",
+      "parent": "Sandboxing & Security",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "App Server & Protocol",
+      "purpose": "Overview of the codex-app-server JSON-RPC 2.0 gateway: its role as the bridge between clients (VS Code, TUI, SDK) and the core engine. Links to child pages for the protocol, message processing, and transport.",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "App Server Protocol (JSON-RPC API)",
+      "purpose": "The full JSON-RPC API surface: initialize, thread/start, thread/resume, thread/fork, turn/start, turn/steer, turn/interrupt, fs/* operations, config/read, config/batchWrite, and schema generation for TypeScript/JSON.",
+      "parent": "App Server & Protocol",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Message Processing & Event Translation",
+      "purpose": "CodexMessageProcessor internals: ThreadStateManager, ThreadWatchManager, CommandExecManager, bespoke_event_handling (EventMsg → ServerNotification translation), streaming deltas, and approval request handling.",
+      "parent": "App Server & Protocol",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Transport Layer & In-Process Client",
+      "purpose": "How the app server communicates: stdio and WebSocket transports, InProcessAppServerClient for embedded use, RemoteAppServerClient for remote connections, and the app-server-client crate.",
+      "parent": "App Server & Protocol",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Model Client & API Communication",
+      "purpose": "Overview of how Codex communicates with LLM providers: the Responses API, WebSocket vs HTTP/SSE transport, rate limiting, and prompt caching. Links to child pages for the client and API layers.",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "ModelClient & ModelClientSession",
+      "purpose": "ModelClient lifecycle (session-scoped), ModelClientSession (turn-scoped), stream() method, WebSocket prewarm/preconnect, sticky routing via x-codex-turn-state, and transport fallback logic.",
+      "parent": "Model Client & API Communication",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Responses API & SSE/WebSocket Transport",
+      "purpose": "The codex-api crate: ResponsesWebsocketClient, SSE parsing, ResponseEvent enum, rate limit header parsing, prompt post-processing, chat completions, and the responses-api-proxy binary.",
+      "parent": "Model Client & API Communication",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    }
+  ]
+}
